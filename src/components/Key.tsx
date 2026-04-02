@@ -68,7 +68,7 @@ export const Key: React.FC<KeyProps> = ({ note, keyboardKey, isActive, feedbacks
   const showActive = (isActive && !hiddenMode) || internalActive;
 
   return (
-    <div style={{ position: 'relative', flex: 1, minWidth: 0, paddingRight: '4px' }}>
+    <div style={{ position: 'relative', flex: 1, minWidth: 0, paddingRight: '4px', height: '100%' }}>
       {/* Floating Feedbacks */}
       {feedbacks.map(fb => (
         <div key={fb.id} className="anim-fadeUp" style={{
@@ -90,22 +90,22 @@ export const Key: React.FC<KeyProps> = ({ note, keyboardKey, isActive, feedbacks
       
       {/* Physical White Key */}
       <div
-        onMouseDown={() => {
+        onPointerDown={(e) => {
+          // pointer events automatically handle both mouse and touch
+          (e.target as HTMLElement).setPointerCapture(e.pointerId);
           setInternalActive(true);
           onPress(note);
         }}
-        onMouseUp={() => setInternalActive(false)}
-        onMouseLeave={() => setInternalActive(false)}
-        onTouchStart={(e) => {
-          // Prevent scroll/zoom on mobile
-          e.preventDefault(); 
-          setInternalActive(true);
-          onPress(note);
+        onPointerUp={(e) => {
+          (e.target as HTMLElement).releasePointerCapture(e.pointerId);
+          setInternalActive(false);
         }}
-        onTouchEnd={() => setInternalActive(false)}
+        onPointerLeave={() => setInternalActive(false)}
+        onPointerCancel={() => setInternalActive(false)}
         style={{
+          touchAction: 'none', // Prevents scrolling when touching the key
           width: '100%',
-          height: '180px',
+          height: '100%',
           background: showActive ? 'var(--color-primary)' : 'var(--color-active)',
           border: '1px solid #111',
           borderRadius: '0 0 6px 6px',

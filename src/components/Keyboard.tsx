@@ -18,6 +18,8 @@ export const Keyboard: React.FC<KeyboardProps> = ({ onNotePlayed, activeNote, fe
     <div style={{
       display: 'flex',
       width: '100%',
+      height: '100%',
+      maxHeight: '200px',
       maxWidth: '500px',
       padding: '16px 12px 16px 16px', // 12px right padding to balance the last key's 4px right padding
       background: 'linear-gradient(to bottom, #2b2b36, #1a1a24)',

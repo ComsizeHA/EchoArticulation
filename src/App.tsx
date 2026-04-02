@@ -332,16 +332,16 @@ function App() {
     <div className="app-wrapper" style={{ backgroundImage: 'url("/assets/bg_orchestra.png")' }}>
       <div className="game-container">
         
-        {/* HUD Layer (Static Elements) */}
-        <div className="hud-layer" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        {/* Zone A: HUD */}
+        <div className="zone-hud">
           
           {/* Score Indicator (Left) */}
-          <div style={{ fontSize: 'clamp(18px, 4vw, 24px)', fontWeight: 'bold', textShadow: '0 2px 4px #000', letterSpacing: '1px', background: 'rgba(0,0,0,0.5)', padding: '5px 15px', borderRadius: '20px', border: '1px solid rgba(212,175,55,0.4)', zIndex: 10 }}>
+          <div style={{ fontSize: 'clamp(18px, 4vw, 24px)', fontWeight: 'bold', textShadow: '0 2px 4px #000', letterSpacing: '1px', background: 'rgba(0,0,0,0.5)', padding: '5px 15px', borderRadius: '20px', border: '1px solid rgba(212,175,55,0.4)' }}>
              Score: <span style={{ color: 'var(--color-primary)' }}>{score}</span>
           </div>
 
           {/* Turn Indicator (Right) */}
-          <div style={{ fontSize: 'clamp(20px, 5vw, 28px)', fontWeight: 'bold', textShadow: '0 0 15px #000', textAlign: 'right', fontFamily: 'var(--font-title)', color: 'var(--color-primary)', letterSpacing: '1px', zIndex: 10, maxWidth: '50%' }}>
+          <div style={{ fontSize: 'clamp(20px, 5vw, 28px)', fontWeight: 'bold', textShadow: '0 0 15px #000', textAlign: 'right', fontFamily: 'var(--font-title)', color: 'var(--color-primary)', letterSpacing: '1px' }}>
             {gameState === "EVALUATION" ? 
               <span style={{ color: resultMsg.includes('Poor') ? 'var(--color-danger)' : 'var(--color-success)' }}>{resultMsg}</span> 
              : 
@@ -350,8 +350,8 @@ function App() {
           </div>
         </div>
 
-        {/* Battle Scene */}
-        <div className="battle-scene">
+        {/* Zone B: Battle Scene */}
+        <div className="zone-battle">
           
           {/* Dynamic Center Overlay (Only for Countdowns) */}
           <div className="center-overlay">
@@ -380,8 +380,8 @@ function App() {
 
         </div>
 
-        {/* Input Layer */}
-        <div className="keyboard-layer">
+        {/* Zone C: Input Keyboard */}
+        <div className="zone-keyboard">
           <div className="keyboard-scaler">
             <Keyboard 
              onNotePlayed={handlePlayerNote} 
