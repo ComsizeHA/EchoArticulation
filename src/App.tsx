@@ -287,38 +287,38 @@ function App() {
     // Wrapped in the game-window centered style
     return (
       <div className="app-wrapper" style={{ backgroundImage: 'url("/assets/bg_title.png")' }}>
-        <div className="title-screen-content">
+        <div className="title-screen-content" style={{ padding: '20px', height: '100dvh', overflow: 'hidden' }}>
 
-          <h1 className="title-text">Maestro's Echo</h1>
-          <p style={{ fontSize: '1.8rem', marginBottom: '30px', opacity: 0.9, letterSpacing: '2px', textShadow: '0 2px 4px #000' }}>
+          <h1 className="title-text" style={{ fontSize: 'clamp(3rem, 10vw, 6rem)', margin: '0' }}>Maestro's Echo</h1>
+          <p style={{ fontSize: 'clamp(1rem, 4vw, 1.8rem)', marginBottom: '3vh', opacity: 0.9, letterSpacing: '2px', textShadow: '0 2px 4px #000', textAlign: 'center' }}>
             A Romantic Pitch Memory Battle
           </p>
           
-          <div className="glass-panel" style={{ padding: '15px 40px', margin: '20px 0 40px 0', display: 'flex', gap: '20px', fontSize: '1.2rem' }}>
+          <div className="glass-panel" style={{ padding: '1.5vh 3vw', margin: '2vh 0 4vh 0', display: 'flex', gap: '20px', fontSize: 'clamp(1rem, 3.5vw, 1.2rem)' }}>
               <span>HIGH SCORE</span>
               <span style={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>{highScore}</span>
           </div>
 
-          <p style={{ fontSize: '1.2rem', marginBottom: '15px', fontStyle: 'italic', opacity: 0.7 }}>Select your movement</p>
-          <div className="title-buttons">
+          <p style={{ fontSize: 'clamp(0.9rem, 3vw, 1.2rem)', marginBottom: '2vh', fontStyle: 'italic', opacity: 0.7 }}>Select your movement</p>
+          <div className="title-buttons" style={{ display: 'flex', flexDirection: 'column', gap: '2vh' }}>
              <button 
                onClick={() => startGame("EASY")}
                disabled={isLoadingAssets}
-               style={{ padding: '15px 40px', fontSize: '1.4rem', background: 'linear-gradient(135deg, #a38c40, #ffd700)', color: '#111', border: 'none', borderRadius: '4px', cursor: isLoadingAssets ? 'wait' : 'pointer', fontFamily: 'var(--font-title)', fontWeight: 'bold', opacity: isLoadingAssets ? 0.6 : 1 }}
+               style={{ padding: '1.5vh 4vw', fontSize: 'clamp(1.2rem, 4vw, 1.4rem)', background: 'linear-gradient(135deg, #a38c40, #ffd700)', color: '#111', border: 'none', borderRadius: '4px', cursor: isLoadingAssets ? 'wait' : 'pointer', fontFamily: 'var(--font-title)', fontWeight: 'bold', opacity: isLoadingAssets ? 0.6 : 1 }}
              >
                {isLoadingAssets ? "Tuning..." : "EASY"}
              </button>
              <button 
                onClick={() => startGame("NORMAL")}
                disabled={isLoadingAssets}
-               style={{ padding: '15px 40px', fontSize: '1.4rem', background: 'linear-gradient(135deg, var(--color-primary), #ffd700)', color: '#111', border: 'none', borderRadius: '4px', cursor: isLoadingAssets ? 'wait' : 'pointer', fontFamily: 'var(--font-title)', fontWeight: 'bold', opacity: isLoadingAssets ? 0.6 : 1 }}
+               style={{ padding: '1.5vh 4vw', fontSize: 'clamp(1.2rem, 4vw, 1.4rem)', background: 'linear-gradient(135deg, var(--color-primary), #ffd700)', color: '#111', border: 'none', borderRadius: '4px', cursor: isLoadingAssets ? 'wait' : 'pointer', fontFamily: 'var(--font-title)', fontWeight: 'bold', opacity: isLoadingAssets ? 0.6 : 1 }}
              >
                {isLoadingAssets ? "Tuning..." : "NORMAL"}
              </button>
              <button 
                onClick={() => startGame("HARD")}
                disabled={isLoadingAssets}
-               style={{ padding: '15px 40px', fontSize: '1.4rem', background: 'linear-gradient(135deg, #883333, #ff4c4c)', color: '#fff', border: '1px solid #ff4c4c', borderRadius: '4px', cursor: isLoadingAssets ? 'wait' : 'pointer', fontFamily: 'var(--font-title)', fontWeight: 'bold', opacity: isLoadingAssets ? 0.6 : 1 }}
+               style={{ padding: '1.5vh 4vw', fontSize: 'clamp(1.2rem, 4vw, 1.4rem)', background: 'linear-gradient(135deg, #883333, #ff4c4c)', color: '#fff', border: '1px solid #ff4c4c', borderRadius: '4px', cursor: isLoadingAssets ? 'wait' : 'pointer', fontFamily: 'var(--font-title)', fontWeight: 'bold', opacity: isLoadingAssets ? 0.6 : 1 }}
              >
                {isLoadingAssets ? "Tuning..." : "HARD"}
              </button>
@@ -395,22 +395,22 @@ function App() {
 
         {/* Result Overlay */}
         {gameState === "RESULT" && (
-          <div style={{ position: 'absolute', inset: 0, background: 'rgba(20, 5, 10, 0.95)', backdropFilter: 'blur(8px)', zIndex: 100, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-            <h1 className="title-text" style={{ fontSize: '6rem', color: playerHp > 0 ? 'var(--color-success)' : 'var(--color-danger)', marginBottom: '10px' }}>
+          <div style={{ position: 'absolute', inset: 0, background: 'rgba(20, 5, 10, 0.95)', backdropFilter: 'blur(8px)', zIndex: 100, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', padding: '10px' }}>
+            <h1 className="title-text" style={{ fontSize: 'clamp(3rem, 15vw, 6rem)', color: playerHp > 0 ? 'var(--color-success)' : 'var(--color-danger)', marginBottom: '1vh', textAlign: 'center' }}>
               {playerHp > 0 ? "BRAVO!" : "GAME OVER"}
             </h1>
-            <p style={{ fontSize: '1.8rem', marginBottom: '30px', color: '#e5d5b5', fontStyle: 'italic' }}>
+            <p style={{ fontSize: 'clamp(1rem, 5vw, 1.8rem)', marginBottom: '4vh', color: '#e5d5b5', fontStyle: 'italic', textAlign: 'center' }}>
               {playerHp > 0 ? "The Maestro has been silenced by your rhythm." : "Your articulation faltered in the grand hall."}
             </p>
-            <div className="glass-panel" style={{ padding: '20px 60px', marginBottom: '50px', textAlign: 'center' }}>
-                <div style={{ fontSize: '1.8rem', marginBottom: '10px' }}>Final Score: <span style={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>{score}</span></div>
-                <div style={{ fontSize: '1.2rem', color: '#bbaea0' }}>Difficulty: {difficulty} | Max Level: {turn}</div>
+            <div className="glass-panel" style={{ padding: '2vh 5vw', marginBottom: '8vh', textAlign: 'center' }}>
+                <div style={{ fontSize: 'clamp(1.2rem, 5vw, 1.8rem)', marginBottom: '1vh' }}>Final Score: <span style={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>{score}</span></div>
+                <div style={{ fontSize: 'clamp(0.9rem, 3.5vw, 1.2rem)', color: '#bbaea0' }}>Difficulty: {difficulty} | Max Level: {turn}</div>
             </div>
             
             <button 
               onClick={() => { stopBGM(); setGameState("TITLE"); }}
               style={{ 
-                padding: '15px 50px', fontSize: '1.4rem', cursor: 'pointer', background: 'transparent',
+                padding: '1.5vh 5vw', fontSize: 'clamp(1rem, 4vw, 1.4rem)', cursor: 'pointer', background: 'transparent',
                 color: 'var(--color-primary)', border: '2px solid var(--color-primary)', borderRadius: '4px',
                 fontFamily: 'var(--font-title)', transition: 'all 0.3s'
               }}
