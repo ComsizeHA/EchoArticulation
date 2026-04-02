@@ -1,8 +1,9 @@
 import React from 'react';
-import { Key, FeedbackPopup, BlackKey } from './Key';
+import { Key, FeedbackPopup } from './Key';
 import { NOTES } from '../utils/gameLogic';
 
 const KEY_MAPPINGS = ['a', 's', 'd', 'f', 'j', 'k', 'l', ';'];
+const HAS_BLACK_KEY = [true, true, false, true, true, true, false, false];
 
 interface KeyboardProps {
   onNotePlayed: (note: string) => void;
@@ -16,8 +17,9 @@ export const Keyboard: React.FC<KeyboardProps> = ({ onNotePlayed, activeNote, fe
   return (
     <div style={{
       display: 'flex',
-      gap: '4px',
-      padding: '16px',
+      width: '100%',
+      maxWidth: '500px',
+      padding: '16px 12px 16px 16px', // 12px right padding to balance the last key's 4px right padding
       background: 'linear-gradient(to bottom, #2b2b36, #1a1a24)',
       borderRadius: '12px',
       boxShadow: 'inset 0 0 40px rgba(0,0,0,0.9), 0 20px 40px rgba(0,0,0,0.6)',
@@ -39,14 +41,6 @@ export const Keyboard: React.FC<KeyboardProps> = ({ onNotePlayed, activeNote, fe
         borderBottom: '1px solid rgba(255,255,255,0.05)'
       }} />
       
-      {/* Black Keys (Decorative) */}
-      <BlackKey left="52px" disabled={disabled} />
-      <BlackKey left="106px" disabled={disabled} />
-      {/* No black key between E and F */}
-      <BlackKey left="214px" disabled={disabled} />
-      <BlackKey left="268px" disabled={disabled} />
-      <BlackKey left="322px" disabled={disabled} />
-
       {NOTES.map((note, idx) => (
         <Key
           key={note}
@@ -56,6 +50,8 @@ export const Keyboard: React.FC<KeyboardProps> = ({ onNotePlayed, activeNote, fe
           feedbacks={feedbacks[note] || []}
           hiddenMode={hideEnemyNotes}
           onPress={onNotePlayed}
+          hasBlackKey={HAS_BLACK_KEY[idx]}
+          disabled={disabled}
         />
       ))}
     </div>

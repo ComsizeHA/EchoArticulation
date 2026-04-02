@@ -286,18 +286,9 @@ function App() {
   if (gameState === "TITLE") {
     // Wrapped in the game-window centered style
     return (
-      <div style={{ 
-        width: '100vw', 
-        minHeight: '100vh', 
-        display: 'flex', 
-        justifyContent: 'center', 
-        alignItems: 'center', 
-        backgroundImage: 'url("/assets/bg_title.png")',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
-      }}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '90vh', width: '100%', maxWidth: '1200px', borderRadius: '12px', boxShadow: '0 25px 80px rgba(0,0,0,0.9), inset 0 0 40px rgba(0,0,0,0.5)', background: 'rgba(30, 10, 15, 0.4)', border: '1px solid rgba(212,175,55,0.2)' }}>
+      <div className="app-wrapper" style={{ backgroundImage: 'url("/assets/bg_title.png")' }}>
+        <div className="title-screen-content">
+
           <h1 className="title-text">Maestro's Echo</h1>
           <p style={{ fontSize: '1.8rem', marginBottom: '30px', opacity: 0.9, letterSpacing: '2px', textShadow: '0 2px 4px #000' }}>
             A Romantic Pitch Memory Battle
@@ -309,7 +300,7 @@ function App() {
           </div>
 
           <p style={{ fontSize: '1.2rem', marginBottom: '15px', fontStyle: 'italic', opacity: 0.7 }}>Select your movement</p>
-          <div style={{ display: 'flex', gap: '20px' }}>
+          <div className="title-buttons">
              <button 
                onClick={() => startGame("EASY")}
                disabled={isLoadingAssets}
@@ -338,71 +329,51 @@ function App() {
   }
 
   return (
-    <div style={{
-      width: '100vw',
-      minHeight: '100vh',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      backgroundImage: 'url("/assets/bg_orchestra.png")',
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-      backgroundRepeat: 'no-repeat'
-    }}>
-      <div style={{ 
-        display: 'flex', 
-        flexDirection: 'column', 
-        height: '90vh', 
-        width: '100%', 
-        maxWidth: '1200px', 
-        position: 'relative', 
-        overflow: 'hidden',
-        borderRadius: '12px',
-        boxShadow: '0 25px 80px rgba(0,0,0,0.9), inset 0 0 40px rgba(0,0,0,0.5)',
-        background: 'rgba(30, 10, 15, 0.4)',
-        border: '1px solid rgba(212,175,55,0.2)'
-      }}>
+    <div className="app-wrapper" style={{ backgroundImage: 'url("/assets/bg_orchestra.png")' }}>
+      <div className="game-container">
         
-        {/* HUD Layer */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '30px', position: 'absolute', top: 0, left: 0, right: 0, zIndex: 10 }}>
-          <HPBar label="Pianist (You)" currentHp={playerHp} maxHp={MAX_HP} />
+        {/* HUD Layer (Static Elements) */}
+        <div className="hud-layer" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
           
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
-              <div className="glass-panel" style={{ padding: '10px 30px', fontSize: '26px', fontWeight: 'bold', textShadow: '0 0 10px #000', textAlign: 'center', minWidth: '220px', fontFamily: 'var(--font-title)' }}>
-                {gameState === "EVALUATION" ? 
-                  <span style={{ color: resultMsg.includes('Poor') ? 'var(--color-danger)' : 'var(--color-success)' }}>{resultMsg}</span> 
-                 : 
-                  <span style={{ color: 'var(--color-primary)' }}>{gameState.replace('_', ' ')} (Lv.{turn})</span>
-                }
-              </div>
-              <div style={{ fontSize: '22px', fontWeight: 'bold', textShadow: '0 2px 4px #000', letterSpacing: '1px' }}>
-                 Score: <span style={{ color: 'var(--color-primary)' }}>{score}</span>
-              </div>
+          {/* Score Indicator (Left) */}
+          <div style={{ fontSize: 'clamp(18px, 4vw, 24px)', fontWeight: 'bold', textShadow: '0 2px 4px #000', letterSpacing: '1px', background: 'rgba(0,0,0,0.5)', padding: '5px 15px', borderRadius: '20px', border: '1px solid rgba(212,175,55,0.4)', zIndex: 10 }}>
+             Score: <span style={{ color: 'var(--color-primary)' }}>{score}</span>
+          </div>
+
+          {/* Turn Indicator (Right) */}
+          <div style={{ fontSize: 'clamp(20px, 5vw, 28px)', fontWeight: 'bold', textShadow: '0 0 15px #000', textAlign: 'right', fontFamily: 'var(--font-title)', color: 'var(--color-primary)', letterSpacing: '1px', zIndex: 10, maxWidth: '50%' }}>
+            {gameState === "EVALUATION" ? 
+              <span style={{ color: resultMsg.includes('Poor') ? 'var(--color-danger)' : 'var(--color-success)' }}>{resultMsg}</span> 
+             : 
+              <span>{gameState.replace('_', ' ')} <span style={{ fontSize: '0.7em' }}><br/>(Lv.{turn})</span></span>
+            }
+          </div>
+        </div>
+
+        {/* Battle Scene */}
+        <div className="battle-scene">
+          
+          {/* Dynamic Center Overlay (Only for Countdowns) */}
+          <div className="center-overlay">
               {countdownMsg && (
-                 <div style={{ marginTop: '10px', fontSize: '20px', color: '#ffd700', textShadow: '0 0 8px #ffd700', animation: 'shake 0.5s infinite alternate' }}>
+                 <div style={{ fontSize: '26px', fontWeight: 'bold', color: '#ffd700', textShadow: '0 0 15px #ffd700', animation: 'shake 0.5s infinite alternate' }}>
                    {countdownMsg}
                  </div>
               )}
           </div>
           
-          <HPBar label="The Maestro" currentHp={enemyHp} maxHp={enemyMaxHp} isEnemy />
-        </div>
-
-        {/* Battle Scene */}
-        <div style={{ flex: 1, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-around', paddingBottom: '20px' }}>
-          
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '15px', alignItems: 'center' }}>
-             <div className={`glass-panel ${playerShaking ? 'anim-shake' : ''} ${playerFlashing ? 'anim-damage' : ''} ${gameState === "PLAYER_TURN" ? 'spotlight-active' : 'spotlight-inactive'}`}
-                  style={{ width: '280px', height: '400px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', padding: '10px' }}>
+          <div className="character-block">
+             <HPBar label="Pianist (You)" currentHp={playerHp} maxHp={MAX_HP} />
+             <div className={`glass-panel character-card ${playerShaking ? 'anim-shake' : ''} ${playerFlashing ? 'anim-damage' : ''} ${gameState === "PLAYER_TURN" ? 'spotlight-active' : 'spotlight-inactive'}`}>
                <img src={pianistImg} alt="Pianist" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '4px' }} />
              </div>
           </div>
 
-          <div style={{ width: '2px', height: '80%', background: 'linear-gradient(to bottom, transparent, rgba(212,175,55,0.6), transparent)' }} />
+          <div style={{ width: '2px', height: '80%', background: 'linear-gradient(to bottom, transparent, rgba(212,175,55,0.6), transparent)', zIndex: 1 }} />
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '15px', alignItems: 'center' }}>
-             <div className={`glass-panel ${enemyShaking ? 'anim-shake' : ''} ${enemyFlashing ? 'anim-damage' : ''} ${gameState === "ENEMY_TURN" ? 'spotlight-active' : 'spotlight-inactive'}`}
-                  style={{ width: '280px', height: '400px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', padding: '10px' }}>
+          <div className="character-block">
+             <HPBar label="The Maestro" currentHp={enemyHp} maxHp={enemyMaxHp} isEnemy />
+             <div className={`glass-panel character-card ${enemyShaking ? 'anim-shake' : ''} ${enemyFlashing ? 'anim-damage' : ''} ${gameState === "ENEMY_TURN" ? 'spotlight-active' : 'spotlight-inactive'}`}>
                 <img src={maestroImg} alt="Maestro" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '4px' }} />
              </div>
           </div>
@@ -410,14 +381,16 @@ function App() {
         </div>
 
         {/* Input Layer */}
-        <div style={{ display: 'flex', justifyContent: 'center', padding: '40px', background: 'rgba(10, 5, 8, 0.95)', borderTop: '2px solid rgba(212,175,55,0.3)' }}>
-          <Keyboard 
+        <div className="keyboard-layer">
+          <div className="keyboard-scaler">
+            <Keyboard 
              onNotePlayed={handlePlayerNote} 
              activeNote={activeNote}
              feedbacks={keyFeedbacks}
              hideEnemyNotes={difficulty !== "EASY"}
              disabled={gameState !== "PLAYER_TURN" || countdownMsg !== ""}
-          />
+            />
+          </div>
         </div>
 
         {/* Result Overlay */}

@@ -14,7 +14,6 @@ export const HPBar: React.FC<HPBarProps> = ({ label, currentHp, maxHp, isEnemy =
     <div style={{
       width: '100%',
       maxWidth: '300px',
-      margin: '0 10px',
       display: 'flex',
       flexDirection: 'column',
       gap: '8px',

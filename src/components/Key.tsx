@@ -13,16 +13,20 @@ interface KeyProps {
   feedbacks: FeedbackPopup[];
   hiddenMode: boolean;
   onPress: (note: string) => void;
+  hasBlackKey?: boolean;
+  disabled?: boolean;
 }
 
-export const BlackKey: React.FC<{ left: string; disabled: boolean }> = ({ left, disabled }) => {
+export const BlackKey: React.FC<{ disabled: boolean }> = ({ disabled }) => {
   return (
     <div style={{
       position: 'absolute',
       top: 0,
-      left: left,
-      width: '32px',
-      height: '115px',
+      right: '2px', // Centered on the 4px gap
+      transform: 'translateX(50%)',
+      width: '55%', // Relative to white key width
+      maxWidth: '28px',
+      height: '65%',
       background: 'linear-gradient(to bottom, #222, #000)',
       borderRadius: '0 0 4px 4px',
       boxShadow: '0 5px 6px rgba(0,0,0,0.7), inset 0 -4px 4px rgba(255,255,255,0.05)',
@@ -34,7 +38,7 @@ export const BlackKey: React.FC<{ left: string; disabled: boolean }> = ({ left, 
   );
 };
 
-export const Key: React.FC<KeyProps> = ({ note, keyboardKey, isActive, feedbacks, hiddenMode, onPress }) => {
+export const Key: React.FC<KeyProps> = ({ note, keyboardKey, isActive, feedbacks, hiddenMode, onPress, hasBlackKey, disabled }) => {
   const [internalActive, setInternalActive] = useState(false);
 
   useEffect(() => {
@@ -64,7 +68,7 @@ export const Key: React.FC<KeyProps> = ({ note, keyboardKey, isActive, feedbacks
   const showActive = (isActive && !hiddenMode) || internalActive;
 
   return (
-    <div style={{ position: 'relative' }}>
+    <div style={{ position: 'relative', flex: 1, minWidth: 0, paddingRight: '4px' }}>
       {/* Floating Feedbacks */}
       {feedbacks.map(fb => (
         <div key={fb.id} className="anim-fadeUp" style={{
@@ -84,6 +88,7 @@ export const Key: React.FC<KeyProps> = ({ note, keyboardKey, isActive, feedbacks
         </div>
       ))}
       
+      {/* Physical White Key */}
       <div
         onMouseDown={() => {
           setInternalActive(true);
@@ -91,8 +96,15 @@ export const Key: React.FC<KeyProps> = ({ note, keyboardKey, isActive, feedbacks
         }}
         onMouseUp={() => setInternalActive(false)}
         onMouseLeave={() => setInternalActive(false)}
+        onTouchStart={(e) => {
+          // Prevent scroll/zoom on mobile
+          e.preventDefault(); 
+          setInternalActive(true);
+          onPress(note);
+        }}
+        onTouchEnd={() => setInternalActive(false)}
         style={{
-          width: '50px',
+          width: '100%',
           height: '180px',
           background: showActive ? 'var(--color-primary)' : 'var(--color-active)',
           border: '1px solid #111',
@@ -118,6 +130,8 @@ export const Key: React.FC<KeyProps> = ({ note, keyboardKey, isActive, feedbacks
         <span style={{ fontSize: '12px', opacity: 0.6, marginBottom: '6px', pointerEvents: 'none' }}>{keyboardKey.toUpperCase()}</span>
         <span style={{ fontSize: '15px', pointerEvents: 'none', letterSpacing: '1px' }}>{note}</span>
       </div>
+
+      {hasBlackKey && <BlackKey disabled={disabled || false} />}
     </div>
   );
 };
